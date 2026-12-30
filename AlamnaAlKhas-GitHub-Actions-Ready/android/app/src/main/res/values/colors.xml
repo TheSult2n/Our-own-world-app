@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="telegram_blue">#FF2AABEE</color>
+    <color name="telegram_blue_dark">#FF229ED9</color>
+    <color name="telegram_header_light">#FF517DA2</color>
+    <color name="telegram_header_dark">#FF212D3B</color>
+    <color name="telegram_bg_light">#FFFFFFFF</color>
+    <color name="telegram_bg_dark">#FF17212B</color>
+</resources>

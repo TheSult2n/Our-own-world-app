@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">عالمنا الخاص</string>
+    <string name="app_subtitle">مساحة تواصل خاصة وآمنة</string>
+    <string name="notification_channel_messages">الرسائل</string>
+    <string name="notification_channel_messages_desc">إشعارات الرسائل الجديدة</string>
+    <string name="notification_channel_calls">المكالمات</string>
+    <string name="notification_channel_calls_desc">المكالمات الصوتية والمرئية الواردة</string>
+    <string name="tab_chats">المحادثات</string>
+    <string name="tab_contacts">جهات الاتصال</string>
+    <string name="tab_calls">المكالمات</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="saved_messages">الرسائل المحفوظة</string>
+    <string name="new_group">مجموعة جديدة</string>
+    <string name="new_channel">قناة جديدة</string>
+    <string name="search_hint">ابحث في الرسائل والمستخدمين والقنوات</string>
+    <string name="message_hint">رسالة</string>
+    <string name="online">متصل الآن</string>
+    <string name="typing">يكتب…</string>
+    <string name="edited">معدّلة</string>
+    <string name="deleted_message">تم حذف هذه الرسالة</string>
+    <string name="forwarded_from">مُحوّلة من %1$s</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="create_account">إنشاء حساب جديد</string>
+    <string name="sign_out">تسجيل الخروج</string>
+</resources>

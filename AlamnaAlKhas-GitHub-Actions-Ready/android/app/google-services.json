@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "313065492326",
+    "project_id": "learned-thinker-xskhn",
+    "storage_bucket": "learned-thinker-xskhn.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:313065492326:android:5dba24363e4dfe1f5742a7",
+        "android_client_info": {
+          "package_name": "com.alamnalkhas.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "313065492326-k6ah0fctjj0im9ci9ktbcda076ndufs2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWtUJRwinJkeL4JTtoGlJaCov5M5XQhlM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "313065492326-k6ah0fctjj0im9ci9ktbcda076ndufs2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

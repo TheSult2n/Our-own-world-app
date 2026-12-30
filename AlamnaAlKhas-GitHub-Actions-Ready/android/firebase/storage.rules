@@ -1,0 +1,49 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMediaSize(maxBytes) {
+      return request.resource.size > 0 && request.resource.size <= maxBytes;
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // User profile avatars (max 5 MB, images only)
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isValidId(userId)
+        && request.resource.contentType.matches('image/.*')
+        && isValidMediaSize(5 * 1024 * 1024);
+    }
+
+    // Chat media attachments (max 25 MB; checked against Firestore membership)
+    match /chats/{chatId}/{category}/{fileName} {
+      allow read: if isSignedIn()
+        && isValidId(chatId)
+        && firestore.exists(/databases/(default)/documents/chats/$(chatId)/members/$(request.auth.uid));
+
+      allow write: if isSignedIn()
+        && isValidId(chatId)
+        && category in ['images', 'videos', 'audio', 'files']
+        && firestore.exists(/databases/(default)/documents/chats/$(chatId)/members/$(request.auth.uid))
+        && (
+          (category == 'images' && request.resource.contentType.matches('image/.*') && isValidMediaSize(10 * 1024 * 1024)) ||
+          (category == 'videos' && request.resource.contentType.matches('video/.*') && isValidMediaSize(25 * 1024 * 1024)) ||
+          (category == 'audio' && request.resource.contentType.matches('audio/.*') && isValidMediaSize(10 * 1024 * 1024)) ||
+          (category == 'files' && isValidMediaSize(20 * 1024 * 1024))
+        );
+    }
+  }
+}

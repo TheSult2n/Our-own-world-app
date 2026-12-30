@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile directory record isolated from private PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "username": { "type": "string", "minLength": 0, "maxLength": 40, "pattern": "^[a-zA-Z0-9_]*$" },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "isOnline": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "bio", "photoUrl", "isOnline", "showOnlineStatus", "lastSeen", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only private PII, FCM push token, and app customization settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "fcmToken": { "type": "string", "minLength": 0, "maxLength": 512 },
+        "themeMode": { "type": "string", "enum": ["light", "dark", "system"] },
+        "wallpaperId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "messageFontSize": { "type": "integer" },
+        "notificationsEnabled": { "type": "boolean" },
+        "readReceiptsEnabled": { "type": "boolean" },
+        "lastSeenVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "fcmToken", "themeMode", "wallpaperId", "messageFontSize", "notificationsEnabled", "readReceiptsEnabled", "lastSeenVisibility", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Saved contact entry owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contactUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nickname": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "contactUid", "nickname", "addedAt"]
+    },
+    "BlockEntry": {
+      "title": "BlockEntry",
+      "description": "Blocked user record owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "blockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "blockedUid", "reason", "blockedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Conversation metadata for direct, group, channel, or saved chats.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["direct", "group", "channel", "saved"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "username": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "isPublic": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastMessageText": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "video", "audio", "file", "system"] },
+        "lastMessageSenderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "memberCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "description", "photoUrl", "username", "isPublic", "ownerId", "lastMessageText", "lastMessageType", "lastMessageSenderId", "lastMessageAt", "memberCount", "createdAt", "updatedAt"]
+    },
+    "ChatMember": {
+      "title": "ChatMember",
+      "description": "Membership record under a chat acting as the master access gate.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["owner", "admin", "member", "subscriber"] },
+        "isTyping": { "type": "boolean" },
+        "unreadCount": { "type": "integer" },
+        "lastReadAt": { "type": "string", "format": "date-time" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "userId", "displayName", "role", "isTyping", "unreadCount", "lastReadAt", "joinedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Real-time message document inside a chat subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "file", "system"] },
+        "text": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "mediaUrl": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "mediaName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "mediaSize": { "type": "integer" },
+        "mediaDurationSec": { "type": "integer" },
+        "replyToMessageId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "replyToPreview": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "forwardedFromName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "reactions": { "type": "object" },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "senderName", "type", "text", "mediaUrl", "mediaName", "mediaSize", "mediaDurationSec", "replyToMessageId", "replyToPreview", "forwardedFromName", "status", "reactions", "edited", "deleted", "createdAt", "updatedAt"]
+    },
+    "UserChatRef": {
+      "title": "UserChatRef",
+      "description": "Per-user ordered chat inbox summary for scalable real-time chat list queries.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["direct", "group", "channel", "saved"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "peerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "lastMessageText": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "lastMessageSenderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCount": { "type": "integer" },
+        "isPinned": { "type": "boolean" },
+        "isMuted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "ownerId", "type", "title", "photoUrl", "peerUid", "lastMessageText", "lastMessageSenderId", "lastMessageAt", "unreadCount", "isPinned", "isMuted", "updatedAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Voice or video call log entry visible to caller and callee.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "calleeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "callType": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "missed", "answered", "ended"] },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "callerId", "calleeId", "callerName", "calleeName", "callType", "status", "durationSec", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted abuse or spam report (create-only by client).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUserId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "targetChatId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetUserId", "targetChatId", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public profile directory (displayName, username, bio, avatar, presence)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only PII (email, phone, fcmToken) and privacy/theme settings."
+    },
+    "/users/{userId}/contacts/{contactUid}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "Owner-only saved contacts list."
+    },
+    "/users/{userId}/blocks/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockEntry" },
+      "description": "Owner-only blocked users list."
+    },
+    "/users/{userId}/chatRefs/{chatId}": {
+      "schema": { "$ref": "#/entities/UserChatRef" },
+      "description": "Ordered chat list reference docs per user."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Chat room metadata for direct, group, channel, and saved messages."
+    },
+    "/chats/{chatId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ChatMember" },
+      "description": "Chat membership master gate controlling subcollection access and typing state."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time messages inside each chat."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Call log entries restricted to caller and callee."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Create-only abuse/spam reports."
+    }
+  }
+}
